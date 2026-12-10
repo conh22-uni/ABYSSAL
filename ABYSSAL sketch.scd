@@ -21,13 +21,21 @@
 // 0.75 - 1.00 = ABYSS
 //
 // AI attribution:
-// Developed iteratively with ChatGPT assistance.
-// Hardware testing, integration and project decisions
-// are performed and evaluated by the author.
+// AI-GENERATED / AI-ASSISTED:
+// SuperCollider code structure and synthesis routines were drafted
+// with ChatGPT and refined through iterative troubleshooting.
+// USER-DESIGNED / USER-TESTED:
+// The underwater-depth concept and physical control idea originated
+// with me. I assembled and tested the Arduino
+// circuit, evaluated the sound by listening, and chose which
+// suggested changes and features to keep.
 // ============================================================
 
 
 // ------------------------------------------------------------
+// AI-ASSISTED: Shared variables and cleanup logic were drafted with
+// ChatGPT to support repeated runs without leaving old routines or
+// serial connections active.
 // 1. VARIABLES AND CLEANUP
 // ------------------------------------------------------------
 
@@ -51,6 +59,7 @@ if(~arduino.notNil and: { ~arduino.isOpen }) {
 
 
 // ------------------------------------------------------------
+// AI-GENERATED: Basic SuperCollider server startup instruction.
 // 2. BOOT AUDIO SERVER
 // ------------------------------------------------------------
 
@@ -58,6 +67,10 @@ s.boot;
 
 
 // ------------------------------------------------------------
+// AI-GENERATED / AI-ASSISTED: The SynthDef and DSP structure were
+// drafted with ChatGPT. USER-TESTED / USER-DIRECTED: I
+// listened to the depth response and requested adjustments so the
+// drone became quieter and darker more gradually during descent.
 // 3. MAIN UNDERWATER DRONE
 // ------------------------------------------------------------
 
@@ -86,6 +99,8 @@ SynthDef(\abyssDrone, {
 
 
 // ------------------------------------------------------------
+// AI-GENERATED: The event synth, envelope, filtering, panning and
+// reverb structure were drafted with ChatGPT as a procedural layer.
 // 4. PROCEDURAL DEEP CALLS
 // ------------------------------------------------------------
 
@@ -136,6 +151,9 @@ SynthDef(\deepCall, {
 
 
 // ------------------------------------------------------------
+// AI-GENERATED: The FM synthesis implementation was drafted with
+// ChatGPT. USER-DIRECTED: This layer was retained to make deeper
+// regions feel less static and more biologically active.
 // 5. FREQUENCY MODULATED DEEP CREATURES
 // ------------------------------------------------------------
 
@@ -198,6 +216,11 @@ SynthDef(\abyssFM, {
 
 
 // ------------------------------------------------------------
+// AI-GENERATED / AI-ASSISTED: ChatGPT drafted the noise-based
+// ambience, slow modulation, stereo movement and reverb structure.
+// USER-TESTED / USER-DIRECTED: I listened to the result,
+// judged that it completed the soundscape, and chose this layer
+// instead of continuing to add more features.
 // 6. CONTINUOUS AMBIENT UNDERWATER CURRENT
 // ------------------------------------------------------------
 
@@ -253,6 +276,8 @@ SynthDef(\abyssCurrent, {
 
 
 // ------------------------------------------------------------
+// AI-ASSISTED: Synth creation and synchronisation were developed
+// with ChatGPT and tested as part of the working application.
 // 7. START MAIN SYSTEM
 // ------------------------------------------------------------
 
@@ -273,7 +298,11 @@ Routine({
 
 
     // --------------------------------------------------------
-    // 8. SHARED DEPTH CONTROL FUNCTION
+    // AI-GENERATED / AI-ASSISTED: ChatGPT helped implement one shared
+// depth function so the audio, GUI and LED use the same value.
+// USER-DESIGNED / USER-TESTED: The four named depth zones and their
+// thresholds express my intended interaction.
+// 8. SHARED DEPTH CONTROL FUNCTION
     // --------------------------------------------------------
 
     ~setDepth = { |value, updateSlider = false|
@@ -305,7 +334,11 @@ Routine({
 
 
         // ----------------------------------------------------
-        // 9. RGB LED FEEDBACK
+        // AI-ASSISTED: Serial commands for the LED were developed with
+// ChatGPT. USER-IMPLEMENTED / USER-TESTED: I wired the
+// RGB LED and resistors, identified and tested its common leg,
+// and verified the four colour/zone states on the physical circuit.
+// 9. RGB LED FEEDBACK
         // ----------------------------------------------------
 
         // Send commands only when entering a new zone.
@@ -326,7 +359,9 @@ Routine({
 
 
         // ----------------------------------------------------
-        // 10. GUI UPDATES
+        // AI-GENERATED: GUI update logic was drafted with ChatGPT to mirror
+// the shared depth value and display the current zone.
+// 10. GUI UPDATES
         // ----------------------------------------------------
 
         {
@@ -371,7 +406,10 @@ Routine({
 
 
     // --------------------------------------------------------
-    // 11. CREATE GUI
+    // AI-GENERATED: The window, labels and slider code were drafted
+// with ChatGPT. USER-TESTED: I used the GUI while testing
+// the physical dial and the sound response.
+// 11. CREATE GUI
     // --------------------------------------------------------
 
     {
@@ -418,7 +456,11 @@ Routine({
 
 
     // --------------------------------------------------------
-    // 12. PROCEDURAL SOUND EVENT GENERATION
+    // AI-GENERATED / AI-ASSISTED: The event scheduling and probability
+// logic were drafted with ChatGPT. USER-DIRECTED: I
+// evaluated the resulting activity and kept the existing layers
+// rather than adding further wildlife events.
+// 12. PROCEDURAL SOUND EVENT GENERATION
     // --------------------------------------------------------
 
     routine = Routine({
@@ -466,7 +508,10 @@ Routine({
 
 
     // --------------------------------------------------------
-    // 13. CONNECT TO ARDUINO
+    // AI-ASSISTED: ChatGPT helped troubleshoot serial communication and
+// the exclusive COM-port access issue. USER-IMPLEMENTED: I
+// connected the physical Arduino and confirmed the correct port.
+// 13. CONNECT TO ARDUINO
     // --------------------------------------------------------
 
     // Arduino uses COM12 at 9600 baud.
@@ -479,7 +524,12 @@ Routine({
 
 
     // --------------------------------------------------------
-    // 14. READ POTENTIOMETER DATA
+    // AI-GENERATED / AI-ASSISTED: The serial-reading routine and
+// conversion from Arduino readings (0-1023) to depth (0.0-1.0)
+// were developed with ChatGPT and tested through the hardware.
+// USER-IMPLEMENTED / USER-TESTED: I physically turned the
+// potentiometer and checked that it controlled the sound and LED.
+// 14. READ POTENTIOMETER DATA
     // --------------------------------------------------------
 
     ~arduinoReader = Routine({
