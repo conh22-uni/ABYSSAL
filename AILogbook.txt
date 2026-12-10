@@ -1,0 +1,106 @@
+# AI collaboration logbook
+
+Conor Harris / UP2096807
+
+## 1. Context and constraints
+
+ABYSSAL is an interactive procedural underwater soundscape developed using SuperCollider and an Arduino Uno. The project combines software-based sound synthesis with a physical potentiometer and RGB LED, allowing the user to explore four different ocean-depth zones. Development was carried out on a Samsung Galaxy Book with 8GB of RAM, using its built-in speakers for audio testing. This meant keeping the synthesis relatively lightweight and ensuring that important audio changes remained audible without specialist headphones. The Arduino communicated with SuperCollider over serial, which introduced additional hardware and software integration challenges. Development time was limited, so I prioritised a working interactive system before considering additional features. I used AI as a development partner for technical guidance, debugging and exploring creative possibilities, while testing and evaluating suggested changes myself.
+
+## 2. Significant interactions or development hurdles
+
+### Interaction 1: Developing the original concept
+
+- **Context:** I wanted to develop an original SuperCollider project that combined procedural audio with physical hardware, but I needed to work out how an ocean-depth concept could translate into an interactive sound application.
+
+- **Prompt:**
+```text
+i was thinking of creating a project in supercollider reminiscent of the ocean. for example, since i have to use hardware as well i could use arduino to make a dial that represents the "depth" and have it muffle etc.
+```
+
+- **Output:**
+
+The AI developed the idea into an underwater soundscape called ABYSSAL. It suggested connecting an Arduino potentiometer to SuperCollider through serial communication, with the dial sending a depth value between 0 and 1.
+
+This value could control several aspects of the sound, including low-pass filtering, volume, stereo positioning and the behaviour of procedural sound events. It also suggested combining a continuous drone with additional sound events to create an evolving environment.
+
+*Note: This is a summary of the relevant AI response, rather than a verbatim transcript.*
+
+- **Action taken:** I adopted the central depth-controlled soundscape concept and used the proposed architecture as a starting point for development. I then asked for clarification about how SuperCollider code would translate into audiovisual feedback before proceeding with the implementation.
+
+### Interaction 2: Refining the depth response
+
+- **Context:** During audio testing, I noticed that the continuous oscillating drone did not become noticeably quieter until the depth control reached approximately 80%. I wanted the sound to communicate a gradual descent rather than having most of its volume change happen near the end.
+
+- **Prompt:**
+```text
+the oscillating drone doesnt get quieter until around 80%, what is the most effective way of fixing this problem?
+```
+
+- **Output:**
+
+The AI helped identify that the drone's volume response needed to be more closely tied to the depth value. It suggested using a linear mapping to gradually reduce the volume as depth increased, alongside an exponential mapping for the low-pass filter cutoff.
+
+The intended result was for the drone to become progressively quieter and more muffled as the user descended, rather than retaining most of its original intensity until the final part of the dial's movement.
+
+*Note: This summarises the relevant technical advice and resulting implementation.*
+
+- **Action taken:** I tested the revised calculations by listening while changing the depth control. The drone became progressively quieter and more muffled throughout the descent, which better matched my original intention, so I kept the changes.
+
+### Interaction 3: Building and testing the Arduino hardware
+
+- **Context:** I needed to construct the physical depth controller and RGB feedback system, but the breadboard was unmarked and I wasn't initially certain which LED leg was the common connection.
+
+- **Prompt:**
+```text
+the longest leg is either the 2nd or 3rd depending on which direction its facing, could you help me identify the front and back?
+```
+
+- **Output:**
+
+The AI guided me through identifying the RGB LED's common-cathode connection and wiring its individual colour channels through resistors to Arduino digital pins. It also helped develop a test sketch to activate each colour and associate different colours with the four depth zones.
+
+*Note: This is a summary of the relevant hardware guidance.*
+
+- **Action taken:** I physically assembled the circuit, tested the individual LED colours, identified the correct common-cathode leg and verified that all four depth zones worked. AI could provide instructions and code, but I had to carry out the actual wiring and physical testing myself.
+
+### Interaction 4: Integrating Arduino and SuperCollider
+
+- **Context:** After assembling the Arduino circuit, I needed to establish serial communication between the Arduino and SuperCollider. The connection initially failed because COM12 was already being used by another application.
+
+- **Prompt:**
+```text
+it seems the arduino IDE and supercollider are fighting over COM12 access, should i leave the IDE closed for now?
+```
+
+- **Output:**
+
+The AI helped investigate the serial connection problems, including the access-denied error that occurred when SuperCollider attempted to open COM12. It identified that another application could be holding the port and advised closing Arduino IDE completely before opening the connection in SuperCollider.
+
+It also helped develop the serial-reading logic needed to receive the potentiometer's raw readings, convert the 0–1023 range into a normalised 0–1 depth value, and update the soundscape. Further work established communication in the opposite direction, allowing SuperCollider to send commands back to the Arduino to change the LED colour.
+
+*Note: This is a summary of the relevant troubleshooting and implementation advice.*
+
+- **Action taken:** I closed Arduino IDE to release COM12, established the serial connection in SuperCollider and implemented the depth conversion. I subsequently extended the integration so the physical dial controlled the soundscape and SuperCollider could send commands back to the Arduino to update the RGB LED.
+
+### Interaction 5: Developing the ambient current layer
+
+- **Context:** Once the main drone and procedural sound events were working, I wanted to make the underwater environment feel more complete. We explored adding another continuous environmental layer rather than introducing another prominent sound source.
+
+- **Prompt:**
+```text
+i feel as if there is one more layer missing, such as an ambient environmental sound.
+```
+
+- **Output:**
+
+The AI suggested that an ambient current could add more environmental depth to the existing soundscape. It proposed a fourth SuperCollider synthesiser, `\abyssCurrent`, using filtered PinkNoise and BrownNoise, slow modulation, stereo movement and reverb.
+
+The layer would also respond to the shared depth value, allowing its filtering characteristics to change as the user descended.
+
+*Note: This is a summary of the relevant creative and technical response.*
+
+- **Action taken:** I integrated the new synthesiser into the existing application and tested it by listening. I found that it added the missing environmental texture and made the soundscape feel more complete. I considered adding wildlife but decided against further features, prioritising the coherence of the existing system instead.
+
+## 3. Process summary
+
+At the beginning, I relied on AI quite heavily to help turn my initial idea into something I could realistically build in SuperCollider. As the project developed, my approach became more hands-on. I started testing suggestions for myself, listening to the results and pointing out things that didn't quite work as intended. This was particularly important when adjusting the depth response and getting the Arduino communicating properly with SuperCollider. AI was useful for explaining concepts, suggesting code and helping me troubleshoot problems, but it couldn't physically build or test the hardware. I had to take responsibility for the wiring, testing and creative decisions. I also learned that adding more features isn't always an improvement, which is why I decided to focus on refining the existing soundscape rather than continuing to expand it.
